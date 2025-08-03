@@ -1,0 +1,171 @@
+/* Reset & Basic Styling */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  font-family: Arial, sans-serif;
+  background: #fff;
+  color: #222;
+}
+
+/* Header */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 30px;
+  background: #fff;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+.logo img {
+  height: 60px;
+}
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+nav a {
+  text-decoration: none;
+  color: #111;
+  font-weight: bold;
+  position: relative;
+}
+nav a:hover {
+  color: red;
+}
+
+/* Dropdown */
+.dropdown:hover .dropdown-menu {
+  display: block;
+}
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  background: #fff;
+  border: 1px solid #ccc;
+  margin-top: 5px;
+  z-index: 999;
+}
+.dropdown-menu li {
+  padding: 5px 10px;
+}
+
+/* Banner */
+.banner {
+  background: linear-gradient(to right, #001f3f, #003366);
+  color: white;
+  text-align: center;
+  padding: 60px 20px;
+}
+.banner h1 {
+  font-size: 36px;
+  margin-bottom: 10px;
+}
+.banner span {
+  color: #ff4136;
+}
+.banner p {
+  font-size: 18px;
+}
+
+/* Main Content */
+main {
+  padding: 40px 20px;
+  text-align: center;
+}
+
+/* ----------------- */
+/* Responsive Styles  */
+/* ----------------- */
+
+@media (max-width: 1024px) {
+  nav ul {
+    gap: 15px;
+  }
+}
+
+@media (max-width: 768px) {
+  header {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 10px 20px;
+  }
+
+  nav ul {
+    flex-direction: column;
+    width: 100%;
+    gap: 10px;
+    margin-top: 10px;
+  }
+
+  .dropdown-menu {
+    position: static;
+    border: none;
+    margin: 0;
+  }
+
+  .dropdown:hover .dropdown-menu {
+    display: none;
+  }
+
+  .dropdown.active .dropdown-menu {
+    display: block;
+  }
+}
+
+@media (max-width: 480px) {
+  .banner h1 {
+    font-size: 28px;
+  }
+  .banner p {
+    font-size: 16px;
+  }
+  .logo img {
+    height: 50px;
+  }
+}
+
+/* Hamburger Button */
+.hamburger {
+  display: none;
+  font-size: 28px;
+  background: none;
+  border: none;
+  color: #111;
+  cursor: pointer;
+  z-index: 1001;
+}
+
+/* Mobile Nav */
+@media (max-width: 768px) {
+  .hamburger {
+    display: block;
+  }
+
+  .nav-menu {
+    display: none;
+    width: 100%;
+  }
+
+  .nav-menu.active {
+    display: block;
+  }
+
+  nav ul {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 10px 0;
+  }
+
+  nav ul li {
+    width: 100%;
+    padding: 10px 20px;
+  }
+
+  .dropdown-menu {
+    padding-left: 20px;
+  }
+}
